@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier de rédaction — Alléger, rendre actif, relier</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.mail{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:0;margin:16px 0;overflow:hidden}
+.mail .ent{background:#F7F1F5;border-bottom:1px solid var(--filet);padding:10px 16px;font-size:14px}
+.mail .ent b{color:var(--prune-fonce)}
+.mail .txt{padding:14px 18px;font-size:15.2px}
+.mail p{margin:0 0 10px}
+.err{background:#FDECEC;border-bottom:2px solid var(--ko);padding:0 2px;border-radius:3px}
+.cor{display:none;background:#E9F6EE;border-bottom:2px solid var(--ok);padding:0 2px;border-radius:3px;color:var(--ok);font-weight:700}
+.nf{font-size:11px;vertical-align:super;font-weight:800;color:var(--ko)}
+body.vu .err{text-decoration:line-through;background:none;border:0;color:var(--gris-moyen)}
+body.vu .cor{display:inline}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;border:0;
+ padding:12px 22px;border-radius:8px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.liste{display:none}body.vu .liste{display:block}
+
+.redac{width:100%;font-family:inherit;font-size:15px;line-height:1.6;padding:12px 14px;border:1.5px solid var(--filet);border-radius:9px;background:#fff;color:var(--gris);resize:vertical;box-sizing:border-box}
+.redac:focus{outline:none;border-color:var(--prune)}
+.redac[readonly]{background:#F1EBEF;color:var(--gris-moyen)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.aide{font-size:13px;color:var(--gris-moyen);margin:6px 0 12px}
+.vers{display:none}body.vu .vers{display:block}
+
+.redac{width:100%;font-family:inherit;font-size:15px;line-height:1.6;padding:12px 14px;border:1.5px solid var(--filet);border-radius:9px;background:#fff;color:var(--gris);resize:vertical;box-sizing:border-box}
+.redac:focus{outline:none;border-color:var(--prune)}
+.redac[readonly]{background:#F1EBEF;color:var(--gris-moyen)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.aide{font-size:13px;color:var(--gris-moyen);margin:6px 0 12px}
+.apres{display:none}body.vu .apres{display:block}
+.cx{color:var(--prune);font-weight:800}
+.coche{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}
+.coche input{margin-top:5px;accent-color:var(--prune)}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Écrits professionnels 3 · banque <span>/</span> Module 6</div><h1>Alléger, rendre actif, relier</h1><p class="sous">Atelier de rédaction — voix active, phrases légères et connecteurs</p>
+</div></header>
+<div class="wrap">
+
+<h2><span class="num">1 ·</span>Le brouillon</h2>
+<div class="carte">
+<p>Une conseillère a préparé cette réponse à une réclamation. Tout est exact, mais le mail accumule les tournures passives, les phrases trop longues ou hachées et les idées sans lien. Avant de l'envoyer, réécrivez-le en appliquant les trois notions de la journée : <b>la voix active</b>, <b>des phrases légères</b> et <b>les connecteurs</b>.</p>
+<div class="mail">
+ <div class="ent"><b>Objet :</b> Votre réclamation – frais du 5 novembre</div>
+ <div class="txt"><p>Bonjour Monsieur Garcia,</p><p>Votre réclamation a été reçue par nos services le 12 novembre et elle a été étudiée par votre conseillère, qui a procédé à la vérification de l&#x27;ensemble des opérations qui ont été effectuées sur votre compte au cours du mois d&#x27;octobre.</p><p>Des frais d&#x27;intervention de 8 € ont été prélevés le 5 novembre. Votre compte était débiteur. Ces frais sont prévus par la plaquette tarifaire. Ils ont été prélevés à juste titre. Vous êtes client depuis douze ans. Le remboursement de ces frais a été décidé par l&#x27;agence à titre commercial. La somme sera recréditée sur votre compte le 20 novembre.</p><p>Une autorisation de découvert peut être mise en place par nos soins afin d&#x27;éviter que d&#x27;autres frais soient prélevés à l&#x27;avenir, si vous le souhaitez.</p><p>Je reste à votre écoute.</p><p>Bien cordialement,</p><p>Julie Caron — Conseillère clientèle</p></div>
+</div>
+<div class="enc ci"><span class="t">À VOUS</span>Réécrivez le corps du mail dans le cadre ci-dessous. Gardez toutes les informations : seule la forme change. Ce travail n'est pas noté : il vous prépare aux deux mails de l'évaluation.</div>
+<textarea class="redac" id="maVersion" rows="16" spellcheck="false">Objet : Votre réclamation – frais du 5 novembre
+
+Bonjour Monsieur Garcia,
+
+Votre réclamation a été reçue par nos services le 12 novembre et elle a été étudiée par votre conseillère, qui a procédé à la vérification de l&#x27;ensemble des opérations qui ont été effectuées sur votre compte au cours du mois d&#x27;octobre.
+
+Des frais d&#x27;intervention de 8 € ont été prélevés le 5 novembre. Votre compte était débiteur. Ces frais sont prévus par la plaquette tarifaire. Ils ont été prélevés à juste titre. Vous êtes client depuis douze ans. Le remboursement de ces frais a été décidé par l&#x27;agence à titre commercial. La somme sera recréditée sur votre compte le 20 novembre.
+
+Une autorisation de découvert peut être mise en place par nos soins afin d&#x27;éviter que d&#x27;autres frais soient prélevés à l&#x27;avenir, si vous le souhaitez.
+
+Je reste à votre écoute.
+
+Bien cordialement,
+
+Julie Caron — Conseillère clientèle</textarea>
+<p class="aide" id="aideVoir">Le bouton s'active dès que vous avez modifié le mail.</p>
+<button class="btn" id="voir" disabled>Comparer avec une version rédigée</button>
+</div>
+
+<div class="apres">
+<h2><span class="num">2 ·</span>Une version rédigée</h2>
+<div class="carte">
+<p>Il n'existe pas une seule bonne version. Celle-ci montre ce qui est attendu ; les connecteurs sont en couleur.</p>
+<div class="mail">
+ <div class="ent"><b>Objet :</b> Votre réclamation – frais du 5 novembre</div>
+ <div class="txt"><p>Bonjour Monsieur Garcia,</p><p>Nous avons bien reçu votre réclamation du 12 novembre. J'ai vérifié toutes les opérations d'octobre sur votre compte.</p><p>Nous avons prélevé des frais d'intervention de 8 € le 5 novembre, <span class="cx">car</span> votre compte était débiteur. Ces frais figurent dans notre plaquette tarifaire : ils sont <span class="cx">donc</span> justifiés. <span class="cx">Toutefois</span>, vous êtes client depuis douze ans. <span class="cx">C'est pourquoi</span> l'agence a décidé de vous les rembourser à titre commercial : nous recréditerons votre compte le 20 novembre.</p><p><span class="cx">Par ailleurs</span>, pour vous éviter de nouveaux frais, je peux vous proposer une autorisation de découvert. Il vous suffit de me répondre pour que nous en parlions.</p><p>Je reste à votre écoute pour toute précision.</p><p>Bien cordialement,</p><p>Julie Caron — Conseillère clientèle</p></div>
+</div>
+</div>
+
+<h2><span class="num">3 ·</span>Vérifiez votre version, point par point</h2>
+<div class="carte">
+<label class="coche"><input type="checkbox"><span><b>Voix active</b> : chaque phrase dit qui agit — « nous avons reçu », « j'ai vérifié », « l'agence a décidé ». Le brouillon comptait neuf tournures passives.</span></label><label class="coche"><input type="checkbox"><span><b>Phrases courtes</b> : quinze à vingt mots au maximum. La première phrase du brouillon en comptait plus de quarante.</span></label><label class="coche"><input type="checkbox"><span><b>Verbes simples</b> : « procéder à la vérification de » devient « vérifier » ; « peut être mise en place par nos soins » devient « je peux vous proposer ».</span></label><label class="coche"><input type="checkbox"><span><b>Connecteurs</b> : les idées sont reliées par leur logique — <i>car</i> (cause), <i>donc</i> (conséquence), <i>toutefois</i> (opposition), <i>c'est pourquoi</i> (conclusion), <i>par ailleurs</i> (ajout). Le brouillon empilait sept phrases sans lien.</span></label><label class="coche"><input type="checkbox"><span><b>Rien n'est perdu</b> : date de la réclamation, montant, date et motif des frais, geste commercial, date du recrédit, proposition de découvert. Et le ton reste positif : on propose, on ne menace pas.</span></label>
+<div class="enc"><span class="t">LE RÉFLEXE</span>Avant d'envoyer un mail, relisez-le trois fois : une fois pour le verbe (qui agit ?), une fois pour la longueur (une idée par phrase), une fois pour les liens (pourquoi, donc, mais, en plus).</div>
+</div>
+</div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+<script>
+(function(){
+ const t=document.getElementById('maVersion'), b=document.getElementById('voir'), a=document.getElementById('aideVoir'), init=t.value;
+ t.addEventListener('input',()=>{ b.disabled = t.value.trim()===init.trim(); });
+ b.addEventListener('click',()=>{
+  t.readOnly=true; b.style.display='none'; a.textContent='Votre version est figée. Comparez-la à la version rédigée ci-dessous.';
+  document.body.classList.add('vu');
+ });
+})();
+</script>
+</body></html>
